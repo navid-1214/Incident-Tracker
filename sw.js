@@ -1,5 +1,5 @@
-const CACHE_NAME = "incident-tracker-v16-xlsx-fix1";
-const APP_SHELL = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json"];
+const CACHE_NAME = "incident-tracker-v17-6-directory";
+const APP_SHELL = ["./", "./index.html", "./style.css", "./app.js", "./directory.js", "./directory.css", "./manifest.json"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

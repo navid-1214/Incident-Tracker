@@ -21,6 +21,8 @@
       "index.html",
       "style.css",
       "app.js",
+      "directory.js",
+      "directory.css",
       "manifest.json",
       "sw.js",
       "assets/**/*",

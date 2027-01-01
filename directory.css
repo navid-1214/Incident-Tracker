@@ -1,0 +1,12 @@
+.directory-head,#directory form,#namesList div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+[data-directory],.msh-head [data-directory],#directory form button,#namesList button{border-radius:9px;border:1px solid #8886;padding:7px 10px;background:#459cff18;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+#directory{padding:16px;max-height:85dvh;overflow:auto}
+#directory form{align-items:end;padding:0;margin:12px 0}
+#directory label{flex:1;min-width:120px;margin:0}
+#directory input{width:100%;margin-bottom:0}
+#directory p{font-size:12px;line-height:1.9}
+#namesList div{border-top:1px solid #8884;padding:7px 0;overflow-wrap:anywhere;font-size:13px}
+#namesList button{background:#fd5c631a;color:#ec505a}
+#contractorStats span,#customerContractorStats span,.msh-contractor,#zoneTitle,#zoneAddTitle{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.msh-contractor{min-width:0}.msh-contractor.active{outline:1px solid #459cff}
+body.light #customerContractorStats button:nth-child(4) *{color:inherit}

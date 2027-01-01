@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#111216">
 <title>Network and Customer Tracking System</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="directory.css">
 <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -22,7 +23,7 @@
 
 <main>
 <section id="incidents" class="page active">
-  <div class="section-head"><h2>Network Incident</h2></div>
+  <div class="section-head directory-head"><h2>Network Incident</h2><button data-directory>مدیریت پیمانکاران</button></div>
   <div class="toolbar">
     <div class="datebar"><button id="prevI">‹</button><button id="todayI">📅 امروز</button><span id="dateI"></span><button id="nextI">›</button></div>
     <div class="toolbar-actions"><button id="xlsxImportBtn" type="button" class="xlsx-attach" aria-label="پیوست فایل Excel"><span class="attach-icon">📎</span><small>xlsx</small></button><button id="addIncident" class="primary">＋ Network Incident</button></div>
@@ -34,7 +35,7 @@
 </section>
 
 <section id="customer" class="page">
-  <div class="section-head"><h2>Customer Incident</h2></div>
+  <div class="section-head directory-head"><h2>Customer Incident</h2><button data-directory>مدیریت پیمانکاران</button></div>
   <div class="toolbar customer-toolbar"><div class="toolbar-actions"><button id="customerXlsxBtn" type="button" class="xlsx-attach" aria-label="پیوست فایل Excel"><span class="attach-icon">📎</span><small>xlsx</small></button><button id="addCustomer" class="primary">＋ Customer Incident</button></div></div>
   <div class="customer-controls">
     <div class="customer-status-filters"><button class="customer-filter active" data-customer-status="all">همه</button><button class="customer-filter" data-customer-status="open"><i class="green"></i> باز</button><button class="customer-filter" data-customer-status="progress"><i class="orange"></i> در حال پیگیری</button></div>
@@ -83,9 +84,17 @@
 <dialog id="taskDlg"><form id="taskForm"><div class="modalhead"><h3 id="taskTitle">ثبت Task روزانه</h3><button type="button" data-close="taskDlg">×</button></div><input type="hidden" id="taskId"><label>عنوان Task<input id="taskName" required></label><label>زمان<input id="taskTime" type="time" required></label><label>توضیحات<textarea id="taskDescription" rows="4"></textarea></label><label>با چه شخصی<input id="taskPerson"></label><label>در چه تاریخی<input id="taskDate" type="date" required></label><label>وضعیت<select id="taskStatus"><option value="notdone">انجام نشد</option><option value="done">انجام شد</option></select></label><div class="actions"><button type="button" data-close="taskDlg">انصراف</button><button class="primary">ذخیره</button></div></form></dialog>
 
 
-<dialog id="mshDlg" class="msh-dialog"><div class="msh-page"><div class="msh-head"><h3>MSH</h3><button type="button" id="closeMsh">×</button></div><div class="msh-search">🔎 <input id="mshSearch" type="search" inputmode="numeric" placeholder="جستجوی شماره زون"></div><button id="mshAdd" class="msh-box" type="button"><strong>MSH<span>+</span></strong></button><div class="msh-contractors"><button type="button" class="msh-contractor lavin" data-msh-contractor="لاوین اساک"><span>لاوین اساک <b id="mshCountLavin">0</b></span></button><button type="button" class="msh-contractor farniru" data-msh-contractor="فرنیرو"><span>فرنیرو <b id="mshCountFarniru">0</b></span></button><button type="button" class="msh-contractor aria" data-msh-contractor="اریا برسام"><span>اریا برسام <b id="mshCountAria">0</b></span></button></div><div id="mshResults" class="msh-results"></div></div></dialog>
-<dialog id="mshFormDlg"><form id="mshForm"><div class="modalhead"><h3>ثبت MSH</h3><button type="button" data-close="mshFormDlg">×</button></div><label>شماره زون<input id="mshZone" inputmode="numeric" required placeholder="04"></label><label>نام پیمانکار<select id="mshContractor" required><option value="">انتخاب پیمانکار</option><option>لاوین اساک</option><option>فرنیرو</option><option>اریا برسام</option></select></label><div class="actions"><button type="button" data-close="mshFormDlg">انصراف</button><button class="primary">ذخیره</button></div></form></dialog>
+<dialog id="mshDlg" class="msh-dialog"><div class="msh-page"><div class="msh-head"><h3 id="zoneTitle">MSH</h3><button data-directory>مدیریت پیمانکاران</button><button type="button" id="closeMsh">×</button></div><div class="msh-search">🔎 <input id="mshSearch" type="search" inputmode="numeric" placeholder="جستجوی شماره زون"></div><button id="mshAdd" class="msh-box" type="button"><strong><b id="zoneAddTitle">MSH</b><span>+</span></strong></button><div class="msh-contractors"><button type="button" class="msh-contractor lavin" data-msh-contractor="لاوین اساک"><span>لاوین اساک <b id="mshCountLavin">0</b></span></button><button type="button" class="msh-contractor farniru" data-msh-contractor="فرنیرو"><span>فرنیرو <b id="mshCountFarniru">0</b></span></button><button type="button" class="msh-contractor aria" data-msh-contractor="اریا برسام"><span>اریا برسام <b id="mshCountAria">0</b></span></button></div><div id="mshResults" class="msh-results"></div></div></dialog>
+<dialog id="mshFormDlg"><form id="mshForm"><div class="modalhead"><h3 id="zoneFormTitle">ثبت MSH</h3><button type="button" data-close="mshFormDlg">×</button></div><label>شماره زون<input id="mshZone" inputmode="numeric" required placeholder="04"></label><label>نام پیمانکار<select id="mshContractor" required><option value="">انتخاب پیمانکار</option><option>لاوین اساک</option><option>فرنیرو</option><option>اریا برسام</option></select></label><div class="actions"><button type="button" data-close="mshFormDlg">انصراف</button><button class="primary">ذخیره</button></div></form></dialog>
 
+<dialog id="directory">
+  <div class="modalhead"><h3>مدیریت پیمانکاران</h3><button data-close="directory" aria-label="بستن">×</button></div>
+  <form id="zoneSettings"><label>عنوان زون (مثلاً SMN)<input id="zoneLabel" required maxlength="20" dir="auto"></label><button>ذخیره عنوان</button></form>
+  <form id="addName"><label>پیمانکار جدید<input id="newName" required maxlength="70" autocomplete="off"></label><button class="primary">＋ افزودن</button></form>
+  <p>فهرست مشترک Zone، Network و Customer است. حذف نام، سوابق قبلی را تغییر نمی‌دهد.</p>
+  <div id="namesList"></div>
+</dialog>
+<script src="directory.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="app.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body></html>
